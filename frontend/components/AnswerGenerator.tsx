@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Sparkles, Loader2, BookOpen, Send, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import ReactMarkdown from 'react-markdown';
 
 const SUBJECTS = [
     'Computer Science',
@@ -120,8 +121,8 @@ export default function AnswerGenerator() {
                         </div>
                     </div>
 
-                    <div className="prose prose-slate max-w-none text-slate-700 whitespace-pre-wrap leading-relaxed">
-                        {answer}
+                    <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+                        <ReactMarkdown>{answer}</ReactMarkdown>
                     </div>
 
                     <div className="mt-10 p-6 bg-indigo-50/50 rounded-2xl border border-indigo-100/50 text-indigo-700 text-sm flex gap-4 items-start">

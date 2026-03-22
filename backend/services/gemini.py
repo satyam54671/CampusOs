@@ -1,14 +1,12 @@
 import os
-import google.generativeai as genai
+from google import genai
 from typing import Optional
 from dotenv import load_dotenv
 
 load_dotenv()
 
 # Initialize Gemini
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
-
-model = genai.GenerativeModel('gemini-1.5-pro')
+client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
 
 def get_rag_context(subject: str, question: str) -> str:
     # Placeholder for actual RAG logic
@@ -34,7 +32,10 @@ async def generate_exam_answer(subject: str, question: str, marks: int) -> str:
     """
     
     try:
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model='gemini-2.5-flash',
+            contents=prompt
+        )
         return response.text
     except Exception as e:
         return f"Error generating answer: {str(e)}"
